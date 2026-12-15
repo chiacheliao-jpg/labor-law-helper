@@ -57,7 +57,7 @@ const KEYS = [[/最低(時薪|工資|薪)|基本(工資|薪)|minimum (wage|pay|s
 function matchQA(q) {   // 和每種問法比相似度，再加上和整段回答的相似度
   const z = isZh(q), P = z ? ZP : EP, s = (z ? zi : ei).cos(q), b = (z ? zb : eb).cos(q), best = QA.map(() => 0);
   P.forEach(([i], k) => { const v = s[k] > .97 ? 2 : s[k]; if (v > best[i]) best[i] = v; });
-  const key = new Set(KEYS.filter(k => k[0].test(q)).map(k => k[1])), f = facts(q); if (f.w && f.w < 1000 || f.s && /合法|最低|太低|夠|legal|enough|low/i.test(q)) key.add('minwage');
+  const key = new Set(KEYS.filter(k => k[0].test(q)).map(k => k[1])), f = facts(q); if (f.w && f.w < 1000 || f.s && f.s < MIN.m || f.s && /合法|最低|太低|夠|legal|enough|low/i.test(q)) key.add('minwage');
   return best.map((x, i) => ({x: QA[i], key: key.has(QA[i].id), s: Math.min(x > 1 ? 1.5 : 1, .75 * x + .25 * Math.min(1, b[i] * 2) + (key.has(QA[i].id) ? .32 : 0))})).sort((a, b) => b.s - a.s);
 }
 const WORK = /薪|工作|上班|下班|公司|老闆|雇主|主管|同事|勞|員工|職|資遣|離職|解僱|開除|加班|休假|請假|特休|退休|打工|工讀|面試|工會|仲裁|調解|1955|work|job|employ|boss|wage|salary|pay|leave|overtime|fire|resign|labor|labour|union|pension|insur|injur|contract|shift|dismiss/i;
@@ -72,7 +72,7 @@ function facts(q) {
   let m, y = null, s = null, h = null, w = null;
   if (/半年|half a year/i.test(q)) y = .5; else if (m = q.match(new RegExp(N + '\\s*年(半)?(?:[又零]?' + N + '個月)?'))) { y = num(m[1]) + (m[2] ? .5 : 0) + (m[3] ? num(m[3]) / 12 : 0); } else if (m = q.match(/(\d+(?:\.\d+)?)\s*(?:years?|yrs?)/i)) y = +m[1]; else if (m = q.match(new RegExp(N + '\\s*(?:個月|months?)'))) y = num(m[1]) / 12;
   if (y > 60) y = null;
-  if (m = q.match(/(?:時薪|hourly|an hour|per hour)\D{0,8}(\d{2,4})|(\d{2,4})\D{0,6}(?:an hour|per hour|hourly)/i)) w = +(m[1] || m[2]);
+  if (m = q.match(/(?:時薪|[一每]個?小時|hourly|an hour|per hour)\D{0,8}(\d{2,4})|(\d{2,4})\D{0,14}(?:an hour|per hour|hourly)/i)) w = +(m[1] || m[2]);
   if (m = q.match(/([一二兩三四五六七八九])萬([一二三四五六七八九])?千?/)) s = CN[m[1]] * 10000 + (m[2] ? CN[m[2]] * 1000 : 0); else if (m = q.match(/(\d+(?:\.\d+)?)\s*萬/)) s = m[1] * 10000; else if (m = q.match(/(?:月薪|薪水|月領|salary|monthly|earn)\D{0,12}(\d[\d,]{4,})/i)) s = num(m[1]);
   if (m = q.match(new RegExp(N + '\\s*(?:個)?(?:小時|鐘頭|hours?|hrs?)', 'i'))) h = num(m[1]);
   return {y, s, h, w};
@@ -146,15 +146,15 @@ const loadSem = l => sem[l] ||= (async () => {
   if (!V) { V = []; for (let i = 0; i < P.length; i += 24) V.push(...await run(P.slice(i, i + 24).map(x => x[1]))); }   // 修改過問答時，現場重新計算
   return {V, P, run, async topics(q) { const [v] = await run([q]), best = QA.map(() => 0); V.forEach((d, k) => { let s = 0; for (let j = 0; j < d.length; j++) s += d[j] * v[j]; if (s > best[P[k][0]]) best[P[k][0]] = s; }); return best; }};
 })().catch(e => { console.warn('semantic model unavailable', e); sem[l] = null; return null; });
-const LIM = {zh: [.5, .35, .58, .70], en: [.22, .6, .34, .48]};   // 正規化起點、範圍、無關門檻、直接回答門檻
+const LIM = {zh: [.5, .35, .58, .70], en: [.22, .6, .42, .48]};   // 正規化起點、範圍、無關門檻、直接回答門檻
 
 function resolve(q, cos) {
   let ranked = matchQA(q); if (/健保|health insurance/i.test(q) && !/勞保|勞健保|沒|投保/.test(q)) return {q, kind: 'oos', ranked, refs: []}; const l = isZh(q) ? 'zh' : 'en', [lo, span, off, ok] = LIM[l], at = new Map(QA.map((x, i) => [x, i]));
   const direct = ranked[0].s >= .6;
   if (cos && !direct) ranked = ranked.map(r => { const c = cos[at.get(r.x)]; return {...r, c, s: .4 * r.s + .65 * Math.max(0, Math.min(1, (c - lo) / span)) + (r.key ? .15 : 0)}; }).sort((a, b) => b.s - a.s);
-  const b = ranked[0], hit = direct || (cos ? b.s >= .42 && (b.c >= ok || b.key) : b.s >= .36);
+  const b = ranked[0], n2 = ranked[1], close = n2.s > b.s - .05 && !(b.key && !n2.key), hit = direct || !close && (cos ? b.s >= .42 && (b.c >= ok || b.key) : b.s >= .36);
   if (hit) return {q, kind: 'qa', top: b.x, ranked, refs: b.x.refs};
-  const law = searchLaw(q), top = cos ? Math.max(...cos) : 0, related = cos ? top >= ok || top >= off && WORK.test(q) : WORK.test(q) && b.s >= .1;
+  const law = searchLaw(q), top = cos ? Math.max(...cos) : 0, related = cos ? top >= off : WORK.test(q) && b.s >= .1;
   if (!related && !(law.length && WORK.test(q))) return {q, kind: 'oos', ranked, refs: []};
   return {q, kind: 'law', top: null, ranked, refs: law.length ? law : [...new Set(ranked.slice(0, 3).map(r => r.x.refs[0]))]};
 }async function ask(q) {

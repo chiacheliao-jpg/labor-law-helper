@@ -323,3 +323,46 @@ const ISSUES = [
  [/最低工資|基本工資|時薪/, '依最低工資法第5條規定，勞工與雇主雙方議定之工資不得低於最低工資，低於者以最低工資為其工資數額。臺端所述工資數額一節，如屬實，得請求雇主補足差額。', 'Under Article 5 of the Minimum Wage Act, agreed wages may not be below the minimum wage, and the minimum applies if they are. If your account is confirmed, you may claim the difference.', 'MW-5'],
  [/離職證明|服務證明/, '依勞動基準法第19條規定，勞動契約終止時，勞工請求發給服務證明書，雇主或其代理人不得拒絕。臺端得以書面向雇主提出請求。', 'Under Article 19 of the Labor Standards Act, the employer may not refuse a certificate of service when the contract ends. You may request it in writing.', 'L-19']
 ].map(x => ({re: x[0], zh: x[1], en: x[2], refs: x[3].split(' ').map(r => { const i = r.indexOf('-'); return CODE[r.slice(0, i)] + r.slice(i); })}));
+
+// 更多口語問法：只用來比對，不會顯示在網站上
+const MORE = {
+ minwage: ['薪水低於最低工資可以嗎|包吃包住薪水比較少可以嗎|工讀一小時給一百五合法嗎|公司給的薪水太低違法嗎','I am paid less than the minimum wage|my hourly pay is too low|is my pay below the legal minimum'],
+ paylate: ['公司說沒錢要晚點發薪|這個月薪水沒有進來|老闆說下個月再一起給薪水|薪水拖了好幾天還沒發|公司週轉不靈發不出薪水','the company says it has no money for wages|my pay has not arrived|wages not received this month'],
+ deduct: ['弄壞東西被扣錢|主管說要罰錢|客人沒付錢要我賠','they took money out of my pay|made me pay for something I broke'],
+ overtime: ['多做了幾個小時沒有錢|下班後繼續工作有錢嗎|公司說加班是自願的所以不給錢|留下來做事沒給錢|加班三小時有多少錢','I stayed late and was not paid|extra hours without pay|working late for free'],
+ shift: ['半夜下班早上又要上班|晚班接早班中間睡不夠|下班到上班只隔幾個小時','finish at midnight and start again in the morning|only a few hours between shifts'],
+ comp: ['加班只能換休假不能領錢|公司說加班只給補休|加班不給錢只給假','company only gives days off for overtime|forced to take time off instead of overtime money'],
+ sunday: ['一個禮拜都沒休息|每天都要上班沒有放假|休假日老闆叫我去上班|整個月沒休假','no days off this week|boss calls me in on my day off|working every day without rest'],
+ hours: ['每天工作很久|常常做到半夜|一週工作六十小時|公司工時太長','I work very long hours|sixty hours a week'],
+ unusedleave: ['年底剩下的假沒休完|特休歸零合法嗎|剩餘特休不見了|假沒休完公司不給錢','leftover annual leave at year end|lose my unused holidays'],
+ annual: ['到職一年有幾天假|新人有特休嗎|我可以放幾天年假','how much holiday do I get in my first year'],
+ sick: ['感冒發燒請假會扣錢嗎|請病假全勤沒了|身體不舒服請假|看醫生請假|確診請假','I have a fever and cannot work|lost my bonus because I was sick|doctor visit time off'],
+ personal: ['家裡有事要請假|小孩發燒要請假|長輩住院要照顧|帶家人看醫生請假','family emergency time off|my child has a fever'],
+ funeral: ['爺爺奶奶走了可以請假嗎|親人去世請假','my grandmother died, can I take leave'],
+ severance: ['被資遣可以拿多少錢|資遣的補償金|公司應該賠我幾個月薪水|被裁員可以拿幾個月|做幾年被資遣有多少錢','how much money do I get when I am laid off|compensation after being let go'],
+ layoff: ['公司要關門|分店收掉員工怎麼辦|公司賠錢要裁掉我|工廠關廠','they are closing the branch|the shop is shutting down and we lose our jobs|let go because there is no business'],
+ notice: ['今天說明天就不用來|突然被資遣沒有提早講','told today that I am laid off tomorrow'],
+ resign: ['想換工作要什麼時候講|要提早多久跟主管說不做了|想離開公司要怎麼提|遞辭呈要多久前','when should I tell my boss I am leaving|I want to leave my job|how early to hand in my resignation'],
+ fired: ['無緣無故被公司叫走|遲到幾次會被開除|沒去上班會被開除嗎','can they fire me for being late'],
+ insure: ['員工很少可以不保勞保嗎|老闆不幫我加保|公司說試用期後才加保','small company says it does not need insurance'],
+ injury: ['搬東西閃到腰|在廚房滑倒受傷|工作時手被機器夾到|工作受傷醫藥費誰付|從梯子上掉下來|上班燙傷','slipped and hurt my back at work|cut my hand on a machine|who pays my medical bills after a work accident|fell from a ladder'],
+ bully: ['組長在大家面前羞辱我|主管每天針對我|被同事排擠孤立|主管一直找我麻煩|上司用三字經罵我','my supervisor humiliates me in front of others|coworkers isolate me|boss insults me every day'],
+ harass: ['主管碰我身體|同事講黃色笑話讓我不舒服|老闆約我單獨吃飯還摸我的手','my supervisor touched me|coworker makes sexual jokes|unwanted touching at work'],
+ transfer: ['公司要我去別的縣市上班|被派到很遠的地方上班|臨時要我換到別的分店','sent to work in another city|company wants me to move far away'],
+ maternity: ['生完小孩可以休多久|懷孕生產請假','how long can I take off when my baby is born|time off after giving birth'],
+ paternity: ['太太生小孩我能放幾天假|太太預產期快到了','my wife is due soon'],
+ parental: ['想在家帶小孩一陣子|請假一年帶小孩','stay home with my baby for a year'],
+ unemployment: ['沒工作了政府有補助嗎|被裁員後有補助嗎','government money after losing my job'],
+ pension6: ['老闆說勞退要自己出|公司沒有存退休金','employer says I must pay my own pension contribution'],
+ probation: ['剛到職試用的時候薪水打折','reduced pay for new staff'],
+ minservice: ['做不滿兩年要賠錢|簽約金要還嗎','I must pay if I leave before two years'],
+ complain: ['想匿名跟政府反應公司違法|公司違法要找誰','who can I call when my company breaks the law'],
+ mediate: ['公司不理我要怎麼處理|跟老闆協調不成','my employer ignores my claim'],
+ migrant: ['雇主把我的居留證收走|移工可以換老闆嗎','my boss keeps my ARC'],
+ contract: ['老闆只有口頭講沒有簽約','only a verbal agreement'],
+ typhoon: ['颱風天沒去上班被扣錢|停班還是要上班嗎','storm day and the office is closed'],
+ holiday: ['過年要上班錢怎麼算|國慶日上班錢比較多嗎','pay for working on National Day'],
+ break: ['沒時間吃飯|中午不能休息','no time to eat lunch at work'],
+ discrim: ['面試問我會不會懷孕|因為年紀不用我','asked about pregnancy in an interview|too old for the job']
+};
+for (const x of QA) if (MORE[x.id]) { x.zq.push(...MORE[x.id][0].split('|')); x.eq.push(...MORE[x.id][1].split('|')); }
