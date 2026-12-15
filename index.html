@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>勞動法令諮詢</title>
+<meta name="description" content="查工資、加班、休假、資遣、職災等勞動問題，每個回答都附官方條文。中英文切換，不用登入。Taiwan labor law answers with official sources, in Chinese and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff6a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6a2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 10v6l4 3' stroke='%2317191f' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">跳到主要內容</a>
+<header class="top"><div class="in">
+ <a class="logo" href="#ask"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ff6a2b"/><circle cx="16" cy="16" r="9" fill="#fff"/><path d="M16 10v6l4 3" stroke="#17191f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span data-i="name">勞動法令諮詢</span></a>
+ <nav id="nav" aria-label="Main">
+  <a href="#ask"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i="n_ask">問答</span></a>
+  <a href="#calc"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span data-i="n_calc">試算</span></a>
+  <a href="#letter"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span data-i="n_letter">回函</span></a>
+  <a href="#laws"><svg viewBox="0 0 24 24"><path d="M5 4h6v16H5zM13 4h6v16h-6M7 8h2M15 8h2"/></svg><span data-i="n_laws">法條</span></a>
+  <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-i="n_about">說明</span></a>
+ </nav>
+ <div class="lang" role="group" aria-label="語言 Language"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button></div>
+</div></header>
+<main id="main">
+<section id="v-ask">
+ <div class="hero"><div class="in">
+  <div class="ask">
+   <h1 data-i="h1">工作上的問題，從法條找答案</h1>
+   <p data-i="sub">薪水、加班、休假、資遣、職災都能問，每個回答都附官方條文。</p>
+   <form id="f-ask"><label class="vh" for="q" data-i="q_label">輸入勞動問題</label><textarea id="q" rows="2" maxlength="300" data-p="q_ph" placeholder="例如：最低時薪是多少？"></textarea><button class="btn dark" id="b-ask"><span data-i="send">查詢</span></button></form>
+   <div class="quick" id="quick"></div>
+  </div>
+  <div class="clock" id="clock" aria-hidden="true">
+   <svg viewBox="0 0 400 420">
+    <ellipse cx="200" cy="400" rx="150" ry="12" fill="#17191f" opacity=".18"/>
+    <g id="card"><rect x="118" y="20" width="164" height="250" rx="8" fill="#fff"/><rect x="118" y="20" width="164" height="40" rx="8" fill="#0d6e7c"/><rect x="118" y="48" width="164" height="12" fill="#0d6e7c"/><text x="200" y="47" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" id="c-name">出勤卡</text>
+     <g stroke="#b9d3d7" stroke-width="1.5"><path d="M130 88h140M130 112h140M130 136h140M130 160h140M172 66v110M222 66v110"/></g><g id="stamps" font-family="Archivo,monospace" font-size="15" font-weight="700" fill="#d22d1e"></g></g>
+    <rect x="58" y="182" width="284" height="206" rx="26" fill="#17191f"/><rect x="58" y="182" width="284" height="188" rx="26" fill="#2a2e38"/><rect x="106" y="182" width="188" height="13" rx="6.5" fill="#0b0c10"/>
+    <rect x="84" y="216" width="232" height="86" rx="14" fill="#0b0c10"/><text x="200" y="274" text-anchor="middle" fill="#ffb08c" font-family="Archivo,monospace" font-size="50" font-weight="700" id="c-time">09:00</text>
+    <circle cx="106" cy="336" r="8" fill="#ff6a2b" id="lamp"/><rect x="130" y="326" width="70" height="20" rx="10" fill="#4a505e"/><rect x="212" y="326" width="104" height="20" rx="10" fill="#4a505e"/>
+   </svg></div>
+ </div></div>
+ <div class="in res" id="res" aria-live="polite"></div>
+ <div class="browse"><div class="in"><h2 data-i="browse">依主題找問題</h2><div class="tabs" id="cats" role="group"></div><div class="qs" id="qs"></div></div></div>
+</section>
+
+<section id="v-calc" hidden><div class="in page">
+ <h1 data-i="calc_h">權益試算</h1><p class="lead" data-i="calc_p">拉動滑桿或直接輸入數字，結果會立刻更新。金額是法定最低標準的估算。</p>
+ <div class="calc"><div class="inputs" id="inputs"></div><div class="outs" id="outs" aria-live="polite"></div></div>
+</div></section>
+
+<section id="v-letter" hidden><div class="in page">
+ <h1 data-i="let_h">陳情回函草稿</h1><p class="lead" data-i="let_p">貼上陳情內容，系統會找出爭點、對應法條並產生草稿。內容只在你的瀏覽器處理，不會上傳。</p>
+ <div class="letter"><form id="f-let"><label for="pet" data-i="let_l">陳情內容</label><textarea id="pet" rows="12" maxlength="3000"></textarea><div class="row"><button class="btn" id="b-let"><span data-i="let_b">產生草稿</span></button><button class="btn ghost" type="button" id="b-demo"><span data-i="let_demo">換回範例</span></button></div></form>
+ <div id="lout"><div class="empty" data-i="let_e">草稿會出現在這裡</div></div></div>
+</div></section>
+
+<section id="v-laws" hidden><div class="in page">
+ <h1 data-i="laws_h">法條查詢</h1><div class="find"><div><label for="lq" data-i="laws_q">關鍵字或條號</label><input id="lq" type="search" data-p="laws_ph" placeholder="例如：加班、第24條"></div><div><label for="ll" data-i="laws_l">法規</label><select id="ll"></select></div></div>
+ <p id="lc" role="status"></p><div id="llist"></div><button class="btn ghost" id="more" hidden><span data-i="more">顯示更多</span></button>
+</div></section>
+
+<section id="v-about" hidden><div class="in page"><div id="about"></div></div></section>
+</main>
+<footer><div class="in"><p data-i="foot">生成式 AI 課程期末專案，不是政府網站。回答僅供參考，不具法律效力。</p><p><a href="tel:1955" data-i="f1955">勞動部 1955 專線</a>　<a href="https://law.moj.gov.tw" target="_blank" rel="noopener" data-i="fmoj">全國法規資料庫</a></p></div></footer>
+<div id="toast" role="status"></div>
+<script src="qa.js"></script><script src="app.js"></script>
+</body>
+</html>
